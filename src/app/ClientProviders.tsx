@@ -1,33 +1,20 @@
 "use client";
 
-import { ReactNode, useState, useSyncExternalStore } from "react";
+import { ReactNode } from "react";
 import { I18nProvider } from "@/lib/i18n";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { WhatsAppFloatingButton } from "@/components/WhatsAppFloatingButton";
-import { SplashLoader } from "@/components/SplashLoader";
 
-const emptySubscribe = () => () => {};
+// Componentes originales preservados para reactivación inmediata:
+// import { Navbar } from "@/components/Navbar";
+// import { Footer } from "@/components/Footer";
+// import { WhatsAppFloatingButton } from "@/components/WhatsAppFloatingButton";
+// import { SplashLoader } from "@/components/SplashLoader";
 
 export function ClientProviders({ children }: { children: ReactNode }) {
-  const [splashFinished, setSplashFinished] = useState(false);
-  const isMounted = useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false
-  );
-
+  // Modo suspensión temporal:
+  // Todos los componentes de la tienda están intactos y temporalmente ocultos.
   return (
     <I18nProvider>
-      {/* Intro Video Presentation modal matching Kings & Loba */}
-      {isMounted && !splashFinished && (
-        <SplashLoader onComplete={() => setSplashFinished(true)} />
-      )}
-
-      <Navbar />
-      <main className="flex-1">{children}</main>
-      <Footer />
-      <WhatsAppFloatingButton />
+      <main className="min-h-screen flex flex-col">{children}</main>
     </I18nProvider>
   );
 }
