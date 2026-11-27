@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { SITE, telLink, waLink } from "@/lib/site";
+import { SITE } from "@/lib/site";
 
-// Secciones de la tienda preservadas para reactivación:
+// Secciones originales de la tienda preservadas (ocultas, no eliminadas) para reactivación futura:
 // import { Hero } from "@/components/Hero";
 // import { CatalogSection } from "@/components/CatalogSection";
 // import { BusinessCardSection } from "@/components/BusinessCardSection";
@@ -10,82 +10,80 @@ import { SITE, telLink, waLink } from "@/lib/site";
 
 export default function MaintenancePage() {
   return (
-    <div className="relative min-h-screen w-full bg-[#07080c] text-white flex flex-col items-center justify-between p-6 sm:p-12 overflow-hidden selection:bg-amber-500 selection:text-black">
-      {/* Background ambient lighting */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-amber-950/20 via-[#07080c] to-[#07080c] pointer-events-none" />
-      <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-amber-500/10 blur-[130px] rounded-full pointer-events-none" />
-      <div className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-amber-600/5 blur-[130px] rounded-full pointer-events-none" />
+    <div className="relative min-h-screen w-full bg-[#050505] text-[#f5f2eb] flex flex-col items-center justify-center px-6 py-12 overflow-hidden">
+      {/* Subtle luxury obsidian vignette & soft champagne spotlight */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 42%, rgba(197, 160, 89, 0.09) 0%, rgba(12, 10, 8, 0.4) 38%, rgba(5, 5, 5, 1) 75%)",
+        }}
+      />
 
-      {/* Header brand emblem */}
-      <header className="relative z-10 w-full max-w-4xl flex items-center justify-center pt-4">
-        <div className="flex items-center gap-3 px-5 py-2.5 rounded-full border border-amber-500/30 bg-black/50 backdrop-blur-md shadow-lg shadow-black/50">
-          <div className="relative w-8 h-8 rounded-full overflow-hidden border border-amber-500/40 p-0.5 bg-black">
+      {/* Architectural hairline border frame */}
+      <div className="pointer-events-none absolute inset-4 sm:inset-8 border border-[#d8ba7c]/15">
+        {/* Corner golden accents */}
+        <span className="absolute -top-px -left-px h-4 w-4 border-t border-l border-[#d8ba7c]/55" />
+        <span className="absolute -top-px -right-px h-4 w-4 border-t border-r border-[#d8ba7c]/55" />
+        <span className="absolute -bottom-px -left-px h-4 w-4 border-b border-l border-[#d8ba7c]/55" />
+        <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#d8ba7c]/55" />
+      </div>
+
+      {/* Main Centered Editorial Content */}
+      <div className="relative z-10 flex flex-col items-center text-center max-w-2xl mx-auto px-4">
+        {/* Official Medallion Logo */}
+        <div className="animate-fade-rise relative mb-10 sm:mb-12">
+          <div className="absolute -inset-6 rounded-full bg-[#c5a059]/10 blur-2xl pointer-events-none" />
+          <div className="relative w-32 h-32 sm:w-44 sm:h-44 rounded-full shadow-[0_20px_60px_rgba(0,0,0,0.85)]">
             <Image
               src="/logo-santay.png"
               alt={SITE.name}
               fill
+              sizes="(max-width: 640px) 128px, 176px"
               className="object-contain"
               priority
             />
           </div>
-          <span className="text-xs sm:text-sm font-semibold tracking-[0.25em] text-white uppercase">
-            Perfumery <span className="text-amber-400">Santay</span>
-          </span>
-        </div>
-      </header>
-
-      {/* Main suspension notice container */}
-      <main className="relative z-10 max-w-2xl w-full text-center my-auto py-12 px-4 flex flex-col items-center">
-        {/* Status pill indicator */}
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-300 text-xs font-semibold uppercase tracking-widest mb-8">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
-          </span>
-          <span>Aviso Importante</span>
         </div>
 
-        {/* Headline */}
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight mb-6">
-          Temporalmente <br />
-          <span className="bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent drop-shadow-[0_2px_15px_rgba(212,175,55,0.25)]">
-            Fuera de Servicio
-          </span>
-        </h1>
+        {/* Hairline ornamental divider */}
+        <div className="animate-fade-rise-delay-1 flex items-center justify-center gap-3 mb-8 sm:mb-10 w-full">
+          <span className="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-[#d8ba7c]/50" />
+          <span className="h-1.5 w-1.5 rotate-45 bg-[#d8ba7c]/80" />
+          <span className="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-[#d8ba7c]/50" />
+        </div>
 
-        {/* Description text */}
-        <p className="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-lg mx-auto mb-10">
-          Nuestra plataforma web se encuentra temporalmente suspendida por mantenimiento y actualización del catálogo. 
-          Estaremos de vuelta muy pronto con nuevas colecciones exclusivas.
-        </p>
+        {/* Main Editorial Headline */}
+        <div className="animate-fade-rise-delay-1 space-y-2 sm:space-y-3">
+          <h1
+            className="text-3xl sm:text-5xl md:text-6xl font-light tracking-[0.06em] leading-[1.12] text-[#f5f2eb]"
+            style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
+          >
+            Temporalmente
+            <span className="block italic font-normal gold-gradient-text mt-1 sm:mt-1.5">
+              Fuera de Servicio
+            </span>
+          </h1>
+        </div>
 
-        {/* Direct Contact Card */}
-        <div className="w-full max-w-md rounded-2xl bg-zinc-950/80 border border-zinc-800/80 p-6 backdrop-blur-xl shadow-2xl space-y-4">
-          <p className="text-xs uppercase tracking-wider text-zinc-500 font-semibold">
-            ¿Deseas consultar o realizar un pedido?
+        {/* Minimal subtitle */}
+        <div className="animate-fade-rise-delay-2 mt-7 sm:mt-8 space-y-5">
+          <p className="text-xs sm:text-sm font-light tracking-[0.06em] text-[#a6a095] leading-relaxed max-w-md mx-auto">
+            Este sitio web se encuentra suspendido de manera temporal.
+            Agradecemos su comprensión.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
-            <a
-              href={waLink("Hola Angel Santay, me comunico para consultar disponibilidad de perfumes.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg shadow-emerald-950/40 flex items-center justify-center gap-2"
-            >
-              <span>Escribir por WhatsApp</span>
-            </a>
-            <a
-              href={telLink}
-              className="w-full sm:w-auto px-6 py-3 rounded-xl border border-zinc-800 hover:border-amber-500/50 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-semibold tracking-wider transition-all flex items-center justify-center gap-2"
-            >
-              <span>{SITE.phoneDisplay}</span>
-            </a>
-          </div>
-        </div>
-      </main>
 
-      {/* Minimal Footer */}
-      <footer className="relative z-10 w-full text-center text-xs text-zinc-600 pb-4">
-        <p>&copy; 2026 {SITE.name} &bull; Round Rock, TX &bull; Todos los derechos reservados.</p>
+          <p className="text-[10px] sm:text-[11px] font-normal uppercase tracking-[0.38em] text-[#6e685d]">
+            Temporarily Out of Service
+          </p>
+        </div>
+      </div>
+
+      {/* Whisper-quiet footer inside frame */}
+      <footer className="absolute bottom-7 sm:bottom-11 left-0 right-0 z-10 text-center pointer-events-none">
+        <p className="text-[10px] uppercase tracking-[0.32em] text-[#4c4840]">
+          &copy; 2026 {SITE.name}
+        </p>
       </footer>
     </div>
   );

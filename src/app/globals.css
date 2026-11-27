@@ -1,26 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --background: #090a0f;
-  --foreground: #f8fafc;
+  --background: #050505;
+  --foreground: #f5f2eb;
+}
+
+@theme inline {
+  --font-serif-luxury: var(--font-cormorant), Georgia, serif;
+  --font-sans-luxury: var(--font-montserrat), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-montserrat), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
 }
 
 /* Custom gold gradient utilities */
 .gold-gradient-text {
-  background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa771c 100%);
+  background: linear-gradient(135deg, #c5a059 0%, #f5e6c4 45%, #d4af63 75%, #9a7632 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gold-border {
-  border-color: rgba(212, 175, 55, 0.3);
+  border-color: rgba(216, 186, 124, 0.25);
 }
 
 .gold-glow {
@@ -46,6 +51,32 @@ body {
   border: 1px solid rgba(212, 175, 55, 0.25);
 }
 
+/* Luxury entrance animation */
+@keyframes fadeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-rise {
+  animation: fadeRise 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-rise-delay-1 {
+  opacity: 0;
+  animation: fadeRise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+}
+
+.animate-fade-rise-delay-2 {
+  opacity: 0;
+  animation: fadeRise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.34s forwards;
+}
+
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;
@@ -57,12 +88,12 @@ html {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #090a0f;
+  background: #050505;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2e3d;
+  background: #23201b;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #d4af37;
+  background: #c5a059;
 }
